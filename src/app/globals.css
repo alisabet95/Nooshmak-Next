@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+/* SF-Bold - For English/Latin text */
+@font-face {
+  font-family: "SF-Bold";
+  src: url("/fonts/SF-Bold.OTF") format("opentype");
+  /* Latin unicode range */
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "SF-Medium";
+  src: url("/fonts/SF-Medium.OTF") format("opentype");
+  /* Latin unicode range */
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "SF-Heavy";
+  src: url("/fonts/SF-Heavy.OTF") format("opentype");
+  /* Latin unicode range */
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Nunito-EB";
+  src: url("/fonts/Nunito-EB.ttf") format("opentype");
+  /* Latin unicode range */
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --- Nooshmak tribute page --- append below your existing @font-face rules --- */
+/* --- Nooshmak tribute page --- replace the whole block you appended last time with this one --- */
+
+html,
+body {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* legacy Edge */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+:root {
+  --nooshmak-navy: #080d25;
+  --nooshmak-indigo: #111936;
+  --nooshmak-orange: #f5a044;
+  --nooshmak-gold: #f8d58a;
+  --nooshmak-ivory: #fff4df;
+  --nooshmak-lavender: #a9b3d1;
+}
+
+.nooshmak-page {
+  position: relative;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse 140% 70% at 50% -15%, #1a2548 0%, transparent 55%),
+    radial-gradient(ellipse 100% 50% at 50% 100%, rgba(245, 160, 68, 0.06), transparent 60%),
+    var(--nooshmak-navy);
+  color: var(--nooshmak-ivory);
+  font-family: "Nunito-EB", sans-serif;
+  overflow-x: hidden;
+  isolation: isolate;
+}
+
+/* Soft moon / light source behind the name */
+.nooshmak-page::before {
+  content: "";
+  position: absolute;
+  top: -5rem;
+  left: 50%;
+  translate: -50% 0;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(248, 213, 138, 0.28) 0%,
+    rgba(245, 160, 68, 0.1) 40%,
+    transparent 70%
+  );
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+/* Secondary softer glow lower on the page */
+.nooshmak-page::after {
+  content: "";
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  translate: -50% 0;
+  width: 24rem;
+  height: 14rem;
+  background: radial-gradient(
+    ellipse,
+    rgba(245, 160, 68, 0.07),
+    transparent 70%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.star-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  background: var(--nooshmak-ivory);
+  border-radius: 50%;
+  opacity: 0.55;
+  animation: nooshmak-twinkle linear infinite;
+}
+
+.star--glow {
+  box-shadow: 0 0 8px 2px rgba(248, 213, 138, 0.55);
+}
+
+@keyframes nooshmak-twinkle {
+  0%, 100% { opacity: 0.12; }
+  50%      { opacity: 0.95; }
+}
+
+@keyframes nooshmak-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nooshmak-soft-glow {
+  0%, 100% {
+    text-shadow:
+      0 0 24px rgba(245, 160, 68, 0.35),
+      0 0 48px rgba(248, 213, 138, 0.15);
+  }
+  50% {
+    text-shadow:
+      0 0 32px rgba(245, 160, 68, 0.55),
+      0 0 64px rgba(248, 213, 138, 0.25);
+  }
+}
+
+.hero {
+  animation: nooshmak-fade-up 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.album {
+  animation: nooshmak-fade-up 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.closing {
+  animation: nooshmak-fade-up 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    animation: none;
+    opacity: 0.45;
+  }
+  .hero,
+  .album,
+  .closing {
+    animation: none;
+  }
+  .hero__name {
+    animation: none;
+  }
+}
+
+.hero,
+.closing {
+  position: relative;
+  z-index: 1;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: clamp(2.75rem, 11vw, 5.5rem) 1.35rem 1.75rem;
+  text-align: center;
+}
+
+.hero__name {
+  font-size: clamp(2.6rem, 11vw, 4.2rem);
+  letter-spacing: 0.015em;
+  color: var(--nooshmak-gold);
+  margin: 0 0 0.45rem;
+  animation: nooshmak-soft-glow 5s ease-in-out infinite;
+  line-height: 1.1;
+}
+
+.hero__subtitle {
+  font-size: clamp(1.05rem, 4.2vw, 1.3rem);
+  color: var(--nooshmak-lavender);
+  margin: 0 0 2.1rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.hero__text p,
+.closing__text p {
+  font-size: clamp(0.98rem, 3.8vw, 1.08rem);
+  line-height: 1.8;
+  margin: 0 0 1.15rem;
+  color: var(--nooshmak-ivory);
+  opacity: 0.95;
+}
+
+.closing {
+  padding-bottom: clamp(3.5rem, 12vw, 6rem);
+}
+
+.closing__heading {
+  font-size: clamp(1.45rem, 6.5vw, 2.15rem);
+  color: var(--nooshmak-gold);
+  line-height: 1.4;
+  margin: 0 0 1.85rem;
+  letter-spacing: 0.01em;
+}
+
+/* ——— Photo album ——— */
+.album {
+  position: relative;
+  z-index: 1;
+  padding: 0.25rem 1rem 2.75rem;
+}
+
+.photo-swiper {
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+.photo-swiper__frame-wrap {
+  position: relative;
+}
+
+.photo-swiper__inner {
+  border-radius: 1.6rem;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(248, 213, 138, 0.18),
+    0 0 40px rgba(248, 213, 138, 0.18),
+    0 16px 48px rgba(0, 0, 0, 0.45);
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--nooshmak-indigo);
+}
+
+.photo-frame__img {
+  object-fit: contain;
+}
+
+/* Larger, more comfortable arrows on mobile */
+.photo-swiper__arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 1px solid rgba(169, 179, 209, 0.45);
+  background: rgba(8, 13, 37, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--nooshmak-ivory);
+  font-size: 1.4rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+  z-index: 2;
+  touch-action: manipulation;
+}
+
+.photo-swiper__arrow--prev {
+  left: 0.55rem;
+}
+
+.photo-swiper__arrow--next {
+  right: 0.55rem;
+}
+
+.photo-swiper__arrow:hover,
+.photo-swiper__arrow:focus-visible {
+  border-color: var(--nooshmak-gold);
+  color: var(--nooshmak-gold);
+  background: rgba(8, 13, 37, 0.75);
+  outline: none;
+}
+
+.photo-swiper__arrow:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.photo-swiper__counter {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.8rem;
+  font-size: 0.78rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(8, 13, 37, 0.6);
+  color: var(--nooshmak-lavender);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2;
+  letter-spacing: 0.02em;
+}
+
+.photo-swiper--placeholder {
+  aspect-ratio: 4 / 3;
+  border-radius: 1.6rem;
+  background: var(--nooshmak-indigo);
+  max-width: 26rem;
+  margin: 0 auto;
+  box-shadow: 0 0 0 1px rgba(248, 213, 138, 0.12);
+}
+
+.photo-swiper__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.15rem;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--nooshmak-lavender);
+  opacity: 0.35;
+  transition: opacity 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.dot--active {
+  background: var(--nooshmak-gold);
+  opacity: 1;
+  transform: scale(1.25);
+}
