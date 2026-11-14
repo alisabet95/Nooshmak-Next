@@ -2,11 +2,13 @@
 import { Suspense } from "react";
 import StarField from "@/components/StarField";
 import PhotoSwiperLoader from "@/components/PhotoSwiperLoader";
+import ShootingStar from "@/components/ShootingStar";
 
 export default function Home() {
   return (
     <main className="nooshmak-page">
       <StarField />
+      <ShootingStar />
 
       <section className="hero">
         <h1 className="hero__name">Nooshmak</h1>

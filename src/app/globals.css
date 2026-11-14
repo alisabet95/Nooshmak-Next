@@ -351,3 +351,139 @@ body::-webkit-scrollbar {
   opacity: 1;
   transform: scale(1.25);
 }
+
+/* ——— Shooting Stars ——— */
+.shooting-star {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.shooting-star__trail {
+  position: absolute;
+  height: 2px;
+  border-radius: 999px;
+  opacity: 0;
+  transform-origin: left center;
+}
+
+/* First shooting star (original style) */
+.shooting-star__trail--1 {
+  top: 7.5%;
+  left: -15%;
+  width: 110px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(248, 213, 138, 0.12),
+    rgba(248, 213, 138, 0.85),
+    #fff4df
+  );
+  transform: rotate(-32deg);
+  animation: nooshmak-shoot-1 8.2s ease-in infinite;
+  animation-delay: 1.8s;
+}
+
+/* Second shooting star – longer, almost full width */
+.shooting-star__trail--2 {
+  top: 13%;
+  left: -25%;
+  width: 180px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(248, 213, 138, 0.1),
+    rgba(248, 213, 138, 0.75),
+    #fff8e8
+  );
+  transform: rotate(-28deg);
+  animation: nooshmak-shoot-2 11s ease-in infinite;
+  animation-delay: 5.5s;
+}
+
+/* Glowing head for both */
+.shooting-star__trail::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: 6px;
+  height: 6px;
+  background: #fff4df;
+  border-radius: 50%;
+  box-shadow:
+    0 0 8px 2px rgba(248, 213, 138, 0.9),
+    0 0 16px 4px rgba(245, 160, 68, 0.5);
+}
+
+.shooting-star__trail--2::before {
+  width: 7px;
+  height: 7px;
+  box-shadow:
+    0 0 10px 3px rgba(248, 213, 138, 0.95),
+    0 0 20px 5px rgba(245, 160, 68, 0.45);
+}
+
+/* Animations */
+@keyframes nooshmak-shoot-1 {
+  0% {
+    opacity: 0;
+    transform: rotate(-32deg) translateX(0);
+  }
+  4% {
+    opacity: 1;
+  }
+  32% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 0;
+    transform: rotate(-32deg) translateX(115vw);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-32deg) translateX(115vw);
+  }
+}
+
+@keyframes nooshmak-shoot-2 {
+  0% {
+    opacity: 0;
+    transform: rotate(-28deg) translateX(0);
+  }
+  3% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 0;
+    transform: rotate(-28deg) translateX(135vw);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-28deg) translateX(135vw);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  .hero {
+    padding-top: clamp(4.2rem, 14vw, 5.5rem);
+  }
+
+  .shooting-star__trail--1 {
+    top: 5%;
+  }
+
+  .shooting-star__trail--2 {
+    top: 11%;
+  }
+}
