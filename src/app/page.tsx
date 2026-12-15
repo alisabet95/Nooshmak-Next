@@ -3,8 +3,11 @@ import { Suspense } from "react";
 import StarField from "@/components/StarField";
 import PhotoSwiperLoader from "@/components/PhotoSwiperLoader";
 import ShootingStar from "@/components/ShootingStar";
+import LinksVault from "@/components/LinkVault";
 
 export default function Home() {
+  const pass = process.env.LINKS_PASSWORD ?? "";
+  console.log("pass: ", pass);
   return (
     <main className="nooshmak-page">
       <StarField />
@@ -66,6 +69,7 @@ export default function Home() {
           </p>
           <p>Not forgotten. Not replaced. Just forever loved.</p>
         </div>
+        <LinksVault pass={pass} />
       </section>
     </main>
   );

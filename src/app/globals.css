@@ -487,3 +487,163 @@ body::-webkit-scrollbar {
     top: 11%;
   }
 }
+
+/* ——— Links vault ——— */
+.vault {
+  position: relative;
+  z-index: 1;
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 8vw, 3.5rem) 1.35rem;
+}
+
+.vault__heading {
+  font-size: clamp(1.4rem, 5.5vw, 1.9rem);
+  color: var(--nooshmak-gold);
+  text-align: center;
+  margin: 0 0 0.4rem;
+  letter-spacing: 0.01em;
+}
+
+.vault__subtitle {
+  text-align: center;
+  color: var(--nooshmak-lavender);
+  font-size: 0.95rem;
+  margin: 0 0 1.6rem;
+}
+
+.vault__form {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+.vault__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(169, 179, 209, 0.35);
+  background: rgba(8, 13, 37, 0.6);
+  color: var(--nooshmak-ivory);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.vault__input:focus {
+  border-color: var(--nooshmak-gold);
+}
+
+.vault__submit {
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(248, 213, 138, 0.5);
+  background: rgba(245, 160, 68, 0.18);
+  color: var(--nooshmak-gold);
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.12s ease;
+}
+.vault__submit:hover:not(:disabled) {
+  background: rgba(245, 160, 68, 0.32);
+}
+.vault__submit:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.vault__submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vault__error {
+  text-align: center;
+  color: #ff8a8a;
+  font-size: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.vault__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.vault__row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 1rem;
+  background: rgba(17, 25, 54, 0.65);
+  border: 1px solid rgba(169, 179, 209, 0.18);
+}
+
+.vault__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 5.5rem;
+}
+.vault__flag {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.vault__name {
+  font-size: 0.85rem;
+  color: var(--nooshmak-ivory);
+  font-weight: 600;
+}
+.vault__country {
+  font-size: 0.7rem;
+  color: var(--nooshmak-lavender);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.vault__address {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: var(--nooshmak-lavender);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: left;
+}
+
+.vault__copy {
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(248, 213, 138, 0.4);
+  background: rgba(245, 160, 68, 0.12);
+  color: var(--nooshmak-gold);
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.12s ease;
+}
+.vault__copy:hover {
+  background: rgba(245, 160, 68, 0.28);
+}
+.vault__copy:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 420px) {
+  .vault__row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "meta copy"
+      "addr addr";
+  }
+  .vault__meta { grid-area: meta; flex-direction: row; align-items: center; gap: 0.4rem; }
+  .vault__address { grid-area: addr; }
+  .vault__copy { grid-area: copy; }
+}
