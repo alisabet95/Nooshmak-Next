@@ -647,3 +647,79 @@ body::-webkit-scrollbar {
   .vault__address { grid-area: addr; }
   .vault__copy { grid-area: copy; }
 }
+
+.vault__form--pin {
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.vault__pin {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 0.65rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.vault__cell {
+  flex: 0 0 auto;                 /* <- stop them from collapsing */
+  width: 3.1rem;
+  height: 3.7rem;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--nooshmak-gold);
+  background: rgba(8, 13, 37, 0.6);
+  border: 2px solid rgba(169, 179, 209, 0.3);
+  border-radius: 0.9rem;
+  outline: none;
+  caret-color: var(--nooshmak-gold);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    transform 0.12s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.vault__cell:hover:not(:focus) {
+  border-color: rgba(169, 179, 209, 0.55);
+}
+
+.vault__cell--active,
+.vault__cell:focus {
+  border-color: var(--nooshmak-gold);
+  box-shadow: 0 0 0 4px rgba(248, 213, 138, 0.18);
+  transform: translateY(-1px);
+}
+
+.vault__cell--filled {
+  border-color: var(--nooshmak-orange);
+  background: rgba(245, 160, 68, 0.12);
+  box-shadow: 0 6px 18px rgba(245, 160, 68, 0.12);
+}
+
+.vault__cell--error {
+  border-color: #ff8a8a;
+  box-shadow: 0 0 0 4px rgba(255, 138, 138, 0.18);
+}
+
+.vault__cell::selection {
+  background: rgba(245, 160, 68, 0.35);
+}
+
+/* Kill the mobile width override that was making them tiny */
+@media (max-width: 380px) {
+  .vault__pin {
+    gap: 0.5rem;
+  }
+  .vault__cell {
+    width: 2.7rem;
+    height: 3.3rem;
+    font-size: 1.35rem;
+  }
+}

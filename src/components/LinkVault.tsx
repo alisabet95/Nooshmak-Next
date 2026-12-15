@@ -2,25 +2,29 @@
 
 import { useState, useCallback } from "react";
 import { links } from "@/constants/links";
+import OtpCells, { normalizeDigits } from "@/components/OtpCells";
 
 type LinksVaultProps = {
   pass: string;
 };
 
+const LENGTH = 4;
+
 export default function LinksVault({ pass }: LinksVaultProps) {
-  const [password, setPassword] = useState("");
+  const [digits, setDigits] = useState<string[]>(Array(LENGTH).fill(""));
   const [unlocked, setUnlocked] = useState(false);
   const [error, setError] = useState("");
   const [copiedId, setCopiedId] = useState<number | null>(null);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (password === pass) {
+    const entered = digits.join("");
+    if (entered.length === LENGTH && entered === normalizeDigits(pass)) {
       setUnlocked(true);
       setError("");
     } else {
       setError("Incorrect password.");
-      setPassword("");
+      setDigits(Array(LENGTH).fill(""));
     }
   }
 
@@ -39,17 +43,18 @@ export default function LinksVault({ pass }: LinksVaultProps) {
       <section className="vault">
         <h2 className="vault__heading">Private Links</h2>
         <p className="vault__subtitle">Enter the password to view the links.</p>
-        <form className="vault__form" onSubmit={handleSubmit}>
-          <input
-            type="password"
-            className="vault__input"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoComplete="off"
-            aria-label="Password"
+        <form className="vault__form vault__form--pin" onSubmit={handleSubmit}>
+          <OtpCells
+            value={digits}
+            onChange={setDigits}
+            length={LENGTH}
+            error={Boolean(error)}
           />
-          <button type="submit" className="vault__submit" disabled={!password}>
+          <button
+            type="submit"
+            className="vault__submit"
+            disabled={digits.some((d) => !d)}
+          >
             Unlock
           </button>
         </form>
